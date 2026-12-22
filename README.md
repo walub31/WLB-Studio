@@ -14,13 +14,13 @@ Eine kleine, mobile-freundliche Künstler-App für +WLB+. Sie ist bewusst kein M
 
 ## Root-Struktur
 
-`index.html` liegt direkt im Repository-Hauptverzeichnis. Auch `styles.css`, `app.js`, `manifest.json`, `sw.js`, `icons/` und `.github/workflows/` liegen direkt an den vorgesehenen Root-Pfaden. Es gibt keinen zusätzlichen Projekt-Unterordner.
+`index.html` liegt direkt im Repository-Hauptverzeichnis und enthält Layout, Styles und App-Logik. `manifest.json`, `sw.js`, `icons/` und `.github/workflows/` liegen ebenfalls direkt an den vorgesehenen Root-Pfaden. Es gibt keinen zusätzlichen Projekt-Unterordner.
 
 ## GitHub Pages
 
 Repository: https://github.com/walub31/WLB-Studio
 
-Unter Settings → Pages → Build and deployment → Source einmalig GitHub Actions auswählen, falls noch nicht gesetzt. Danach veröffentlicht `.github/workflows/deploy.yml` automatisch bei Pushes auf `main`.
+Der Workflow `.github/workflows/deploy.yml` fordert die GitHub-Pages-Aktivierung automatisch an und veröffentlicht anschließend bei Pushes auf `main`.
 
 Erwartete App-Adresse: https://walub31.github.io/WLB-Studio/
 
