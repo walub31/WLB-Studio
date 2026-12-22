@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "+WLB+ Studio",
+  "short_name": "+WLB+",
+  "description": "Musik, Videos und kreative Einblicke von +WLB+.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#101011",
+  "theme_color": "#101011",
+  "version": "0.1.1",
+  "icons": [
+    {
+      "src": "./icons/wlb-studio-256.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
