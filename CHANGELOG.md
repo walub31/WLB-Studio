@@ -4,7 +4,7 @@
 - Projekt auf den Namen **+WLB+ Studio** ausgerichtet.
 - Neues App-Symbol mit Gitarre, roter Audio-Waveform und +WLB+-Wortmarke.
 - PWA-Manifest und Service-Worker-Cache aktualisiert.
-- Repository-Deployment auf GitHub Pages vorbereitet.
+- GitHub-Pages-Workflow so konfiguriert, dass er Pages beim ersten Deploy automatisch aktiviert.
 
 ## 0.1.0 — Erste Basisversion
 - Startseite mit +WLB+-Branding und dunklem Musikstudio-Look.
