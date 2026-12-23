@@ -1,21 +1,20 @@
 # Changelog
 
-## 0.1.2 — 23.12.2026
-- Vom Nutzer ausgewähltes Originalmotiv als offizielles +WLB+-App-Symbol übernommen.
-- Icon-Asset optimiert und auf 192 × 192 gebracht.
-- HTML-, PWA-Manifest- und Offline-Cache-Verweise aktualisiert.
+## 0.2.0 — 23.12.2026
+- Künstler-Website-Darstellung vollständig aus der App entfernt.
+- Schlichte Organizer-App mit Übersicht, Songprojekten, Ideenbuch und Equipment-Liste erstellt.
+- Projekte können angelegt, im Status geändert und gelöscht werden.
+- Songideen können gespeichert und gelöscht werden.
+- Equipment kann nach Kategorien erfasst und gelöscht werden.
+- Einträge werden lokal auf dem Gerät gespeichert; keine Anmeldung und keine Cloud.
+- Website, Spotify und YouTube bleiben kleine externe Schnelllinks.
+- PWA-Manifest und Offline-Cache auf 0.2.0 aktualisiert.
 
+## 0.1.2 — 23.12.2026
+- Vom Nutzer ausgewähltes Originalmotiv als +WLB+-App-Symbol übernommen.
 
 ## 0.1.1 — 23.12.2026
-- Projekt auf den Namen **+WLB+ Studio** ausgerichtet.
-- Neues App-Symbol mit Gitarre, roter Audio-Waveform und +WLB+-Wortmarke.
-- PWA-Manifest und Service-Worker-Cache aktualisiert.
-- GitHub-Pages-Deployment mit dem bestehenden Actions-Workflow eingerichtet.
+- +WLB+-Branding und PWA-App-Symbol integriert.
 
 ## 0.1.0 — Erste Basisversion
-- Startseite mit +WLB+-Branding und dunklem Musikstudio-Look.
-- Links zum Spotify-Künstlerprofil, YouTube-Kanal und zur bestehenden Website.
-- Spotify-Player wird erst nach einem Klick geladen.
-- Drei Song-Verweise über YouTube-Suchlinks.
-- Einblicke in Text, Gitarre, DAW und KI als Werkzeug.
-- Lokale Songideen-Notiz ohne Cloud-Synchronisierung.
+- Erste App-Grundlage mit Links zu Musik und lokaler Notizfunktion.
