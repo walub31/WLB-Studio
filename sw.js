@@ -1,4 +1,4 @@
-const CACHE_NAME = "wlb-studio-organizer-v0.2.1";
+const CACHE_NAME = "wlb-studio-organizer-v0.3.0";
 const CORE = ["./", "./index.html", "./manifest.json", "./icons/wlb-studio-192.jpg"];
 
 self.addEventListener("install", event => {
