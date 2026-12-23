@@ -9,6 +9,7 @@
 - Einträge werden lokal auf dem Gerät gespeichert; keine Anmeldung und keine Cloud.
 - Website, Spotify und YouTube bleiben kleine externe Schnelllinks.
 - PWA-Manifest und Offline-Cache auf 0.2.0 aktualisiert.
+- Doppelte Deploy-Automation entfernt; GitHub Pages nutzt den aktiven Repository-Deploy für `main`.
 
 ## 0.1.2 — 23.12.2026
 - Vom Nutzer ausgewähltes Originalmotiv als +WLB+-App-Symbol übernommen.
