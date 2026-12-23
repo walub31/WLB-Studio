@@ -1,4 +1,14 @@
-# +WLB+ Studio Organizer — Version 0.4.0
+# +WLB+ Studio Organizer — Version 0.5.0
+
+## PWA, Installation und Updates (0.5.0)
+
+- Installierbare Progressive Web App mit Manifest, App-Symbol und Standalone-Darstellung.
+- Offline-App-Shell: die zuletzt geladene App-Oberfläche bleibt ohne Verbindung verfügbar.
+- Update-Prüfung beim App-Start, beim Zurückkehren in die App, manuell und alle 30 Minuten.
+- Neue Versionen werden sichtbar angeboten und erst nach Klick installiert.
+- Nach Aktivierung des Updates lädt die App neu; lokale Einträge bleiben über Versionswechsel hinweg im Browser-Speicher erhalten.
+- iPhone-Hilfe: Safari → Teilen → Zum Home-Bildschirm.
+
 
 Eine kleine, persönliche Organizer-App für ein Musikstudio. **Keine zweite Künstler-Website und kein Musikproduktionsprogramm.**
 
@@ -27,6 +37,13 @@ Die Website-Dateien liegen direkt im Repository-Hauptverzeichnis. GitHub Pages v
 App: https://walub31.github.io/WLB-Studio/
 
 ## Versionshistorie
+
+### 0.5.0 — PWA und Update-System
+- Installations- und Update-Bereich direkt in die App integriert.
+- Neue Versionen werden geprüft und als Update angeboten; Installation erfolgt auf Nutzeraktion.
+- Service Worker mit kontrolliertem Aktivieren, App-Shell-Caching und Offline-Fallback überarbeitet.
+- PWA-Manifest um skalierbares App-Symbol und Installationsmetadaten ergänzt.
+- Versionsnummern und Cache auf 0.5.0 aktualisiert; lokale Speicherstruktur unverändert.
 
 ### 0.4.0 — WLB-Designsprache
 - Schwarz-Weiß-Rot als visuelle Basis und WLB-App-Symbol in der Kopfzeile.
