@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.0 — 23.12.2026
+- Installationshilfe und Update-Verwaltung direkt in der Übersicht ergänzt.
+- Update-Prüfung beim Start, bei Rückkehr in die App, manuell und im 30-Minuten-Intervall.
+- Neue Service-Worker-Version bleibt zunächst wartend und wird erst nach Bestätigung aktiviert.
+- App-Shell-Caching und Offline-Fallback für Navigation verbessert.
+- PWA-Manifest mit App-Metadaten und zusätzlichem skalierbarem Symbol erweitert.
+- Sichtbare App-Version und Cache auf 0.5.0 aktualisiert.
+- Bestehende localStorage-Schlüssel und Datenstruktur unverändert; kein Löschen von Songs, Ideen oder Equipment.
+
+
 ## 0.4.0 — 23.12.2026
 - WLB-Designsprache in Schwarz, Weiß und markantem Rot umgesetzt.
 - Originales WLB-App-Symbol wieder in die App-Kopfzeile integriert.
