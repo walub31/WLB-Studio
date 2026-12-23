@@ -4,13 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101011">
-  <meta name="app-version" content="0.4.0">
+  <meta name="app-version" content="0.5.0">
   <meta name="description" content="+WLB+ Studio Organizer – Songprojekte, Songideen und Studio-Equipment einfach organisieren.">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="application-name" content="+WLB+ Studio">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="+WLB+ Studio">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./icons/wlb-studio-192.jpg" type="image/jpeg">
+  <link rel="icon" href="./icons/wlb-app-icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icons/wlb-studio-192.jpg">
   <title>+WLB+ Studio Organizer</title>
   <style>
@@ -91,6 +94,23 @@
     .toast{position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#29292d;border:1px solid var(--line);border-radius:999px;padding:10px 16px;color:#fff;font-size:11px;box-shadow:0 10px 30px #0007;z-index:20;opacity:0;pointer-events:none;transition:opacity .18s}
     .toast.show{opacity:1}
     .bottom-note{display:flex;justify-content:center;position:fixed;bottom:0;left:0;right:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#101011ed;border-top:1px solid var(--line);backdrop-filter:blur(12px);z-index:9;color:#8f8987;font-size:10px}
+    .app-tools{margin:28px 0 8px}
+    .app-tools-card{display:flex;align-items:center;justify-content:space-between;gap:18px;border:1px solid #ffffff20;border-radius:16px;background:linear-gradient(145deg,#1c1c1c,#111);padding:17px}
+    .app-tools-copy{min-width:0}
+    .app-tools-kicker{display:block;color:var(--accent);font-size:9px;font-weight:900;letter-spacing:1.9px;margin-bottom:6px}
+    .app-tools-copy strong{display:block;font-size:13px}
+    .app-tools-copy small{display:block;color:var(--muted);font-size:11px;line-height:1.45;margin-top:5px}
+    .app-tools-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px;flex-shrink:0}
+    .secondary{border:1px solid #ffffff28;border-radius:10px;background:#111;color:#f7f7f7;padding:10px 12px;font-size:11px;font-weight:800}
+    .secondary:hover{border-color:var(--accent);color:#fff}
+    .secondary:disabled{opacity:.55;cursor:default}
+    .secondary[hidden]{display:none}
+    .update-available{border-color:#e13b3b99;background:linear-gradient(145deg,#281515,#151010)}
+    .app-tools-status{display:inline-flex;align-items:center;gap:7px}
+    .app-tools-status:before{content:"";width:7px;height:7px;display:inline-block;border-radius:50%;background:var(--green)}
+    .app-tools-status.pending:before{background:var(--accent);box-shadow:0 0 10px #e13b3b80}
+    .app-tools-status.checking:before{background:#e5b85c}
+    @media(max-width:620px){.app-tools-card{align-items:flex-start;flex-direction:column}.app-tools-actions{justify-content:flex-start}.app-tools-actions button{flex:1}}
     @media(max-width:620px){
       .app{padding:0 15px calc(105px + env(safe-area-inset-bottom))}
       .topbar{height:68px}.brand img{width:39px;height:39px}.brand-name{font-size:18px}.local-state{font-size:9px}
@@ -147,6 +167,20 @@
         </div>
         <div class="section-head"><div><h2>Zuletzt angelegt</h2><p>Deine letzten Einträge auf einen Blick.</p></div></div>
         <div class="list" id="recentList"></div>
+        <section class="app-tools" aria-label="App-Installation und Updates">
+          <div class="app-tools-card" id="appToolsCard">
+            <div class="app-tools-copy">
+              <span class="app-tools-kicker">APP · PWA · UPDATES</span>
+              <strong class="app-tools-status" id="pwaStatus">App wird vorbereitet …</strong>
+              <small id="pwaHint">Installiere +WLB+ Studio auf deinem Gerät und prüfe hier auf neue Versionen. Deine Einträge bleiben lokal erhalten.</small>
+            </div>
+            <div class="app-tools-actions">
+              <button class="secondary" type="button" id="installButton">App installieren</button>
+              <button class="secondary" type="button" id="checkUpdatesButton">Auf Updates prüfen</button>
+              <button class="primary" type="button" id="applyUpdateButton" hidden>Update installieren</button>
+            </div>
+          </div>
+        </section>
       </section>
 
       <section class="panel" id="panel-projects" hidden>
@@ -196,7 +230,7 @@
         <a href="https://www.youtube.com/channel/UCnJc6DHMcfnqxm564DxCCaQ/videos" target="_blank" rel="noopener">YouTube ↗</a>
       </div>
     </section>
-    <footer class="foot">+WLB+ Studio Organizer · Version 0.4.0 · Deine Einträge bleiben auf diesem Gerät.</footer>
+    <footer class="foot">+WLB+ Studio Organizer · Version 0.5.0 · Deine Einträge bleiben auf diesem Gerät.</footer>
   </div>
 
   <div class="bottom-note">Privat gespeichert · Keine Anmeldung · Keine Cloud</div>
@@ -421,12 +455,193 @@
         }
       });
 
-      renderAll();
-      if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-        window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {
-          get("saveState").textContent = "Online-Speicherung verfügbar";
-        }));
+      const APP_VERSION = "0.5.0";
+      let swRegistration = null;
+      let deferredInstallPrompt = null;
+      let reloadForUpdate = false;
+      let lastUpdateCheck = 0;
+
+      function setPwaStatus(title, hint, state = "") {
+        const status = get("pwaStatus");
+        status.textContent = title;
+        status.className = "app-tools-status" + (state ? " " + state : "");
+        get("pwaHint").textContent = hint;
       }
+
+      function isRunningInstalled() {
+        return window.matchMedia("(display-mode: standalone)").matches ||
+          window.matchMedia("(display-mode: minimal-ui)").matches ||
+          window.navigator.standalone === true;
+      }
+
+      function refreshInstallState() {
+        const installed = isRunningInstalled();
+        const button = get("installButton");
+        if (installed) {
+          button.textContent = "Bereits installiert";
+          button.disabled = true;
+          setPwaStatus("Als App installiert · Version " + APP_VERSION,
+            "Die App kann auch offline geöffnet werden. Prüfe unten auf Updates.", "");
+        } else {
+          button.disabled = false;
+          button.textContent = deferredInstallPrompt ? "App installieren" : "Installationshilfe";
+          if (!swRegistration) {
+            setPwaStatus("PWA wird eingerichtet · Version " + APP_VERSION,
+              "Die App wird für Installation und Offline-Nutzung vorbereitet.", "checking");
+          } else {
+            setPwaStatus("PWA bereit · Version " + APP_VERSION,
+              "Zum Installieren den Button verwenden. Auf dem iPhone: in Safari Teilen → Zum Home-Bildschirm.");
+          }
+        }
+      }
+
+      function showUpdateAvailable() {
+        get("appToolsCard").classList.add("update-available");
+        get("applyUpdateButton").hidden = false;
+        get("applyUpdateButton").disabled = false;
+        setPwaStatus("Update verfügbar",
+          "Eine neue Version wurde gefunden. Deine lokal gespeicherten Songs, Ideen und Geräte bleiben erhalten.", "pending");
+      }
+
+      function watchServiceWorker(registration) {
+        const inspectWaiting = () => {
+          if (registration.waiting && navigator.serviceWorker.controller) {
+            showUpdateAvailable();
+          }
+        };
+        inspectWaiting();
+        registration.addEventListener("updatefound", () => {
+          const worker = registration.installing;
+          if (!worker) return;
+          setPwaStatus("Update wird geladen …",
+            "Die neue App-Version wird im Hintergrund vorbereitet.", "checking");
+          worker.addEventListener("statechange", () => {
+            if (worker.state === "installed" && navigator.serviceWorker.controller) {
+              showUpdateAvailable();
+            }
+          });
+        });
+      }
+
+      async function checkForUpdates(showResult = true) {
+        const button = get("checkUpdatesButton");
+        const now = Date.now();
+        if (!swRegistration) {
+          if (showResult) showToast("Der App-Dienst wird noch vorbereitet.");
+          return;
+        }
+        if (!navigator.onLine) {
+          if (showResult) showToast("Offline – Updates können gerade nicht geprüft werden.");
+          return;
+        }
+        button.disabled = true;
+        if (showResult) setPwaStatus("Suche nach Updates …",
+          "Die installierte Version wird mit GitHub Pages abgeglichen.", "checking");
+        try {
+          await swRegistration.update();
+          lastUpdateCheck = now;
+          if (swRegistration.waiting && navigator.serviceWorker.controller) {
+            showUpdateAvailable();
+          } else if (showResult) {
+            setPwaStatus("Du verwendest Version " + APP_VERSION,
+              "Kein Update verfügbar. Die App ist auf dem aktuellen Stand.");
+            showToast("Du verwendest bereits Version " + APP_VERSION + " – kein Update verfügbar.");
+          }
+        } catch (error) {
+          if (showResult) {
+            setPwaStatus("Update-Prüfung nicht möglich",
+              "Bitte Internetverbindung prüfen und es erneut versuchen.", "checking");
+            showToast("Updates konnten nicht geprüft werden.");
+          }
+        } finally {
+          button.disabled = false;
+        }
+      }
+
+      async function installApp() {
+        if (isRunningInstalled()) {
+          showToast("Die App ist bereits installiert.");
+          return;
+        }
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+          refreshInstallState();
+          if (choice && choice.outcome === "accepted") {
+            showToast("Installation gestartet.");
+          }
+          return;
+        }
+        const isAppleMobile = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+          (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        if (isAppleMobile) {
+          setPwaStatus("Installation über Safari",
+            "Safari öffnen → Teilen (Quadrat mit Pfeil) → „Zum Home-Bildschirm“ → Hinzufügen.");
+          showToast("Safari: Teilen → Zum Home-Bildschirm");
+        } else {
+          showToast("Im Browser-Menü „App installieren“ oder „Zum Startbildschirm“ wählen.");
+          get("pwaHint").textContent = "Öffne das Browser-Menü und wähle „App installieren“ oder „Zum Startbildschirm“.";
+        }
+      }
+
+      get("installButton").addEventListener("click", installApp);
+      get("checkUpdatesButton").addEventListener("click", () => checkForUpdates(true));
+      get("applyUpdateButton").addEventListener("click", () => {
+        if (!swRegistration || !swRegistration.waiting) {
+          showToast("Das Update ist nicht mehr verfügbar. Bitte erneut prüfen.");
+          get("applyUpdateButton").hidden = true;
+          return;
+        }
+        reloadForUpdate = true;
+        get("applyUpdateButton").disabled = true;
+        get("applyUpdateButton").textContent = "Wird installiert …";
+        swRegistration.waiting.postMessage({ type: "SKIP_WAITING" });
+      });
+
+      window.addEventListener("beforeinstallprompt", event => {
+        event.preventDefault();
+        deferredInstallPrompt = event;
+        get("installButton").textContent = "App installieren";
+        get("pwaHint").textContent = "Die App kann direkt auf deinem Gerät installiert werden.";
+      });
+      window.addEventListener("appinstalled", () => {
+        deferredInstallPrompt = null;
+        refreshInstallState();
+        showToast("+WLB+ Studio wurde installiert.");
+      });
+
+      if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+        navigator.serviceWorker.addEventListener("controllerchange", () => {
+          if (reloadForUpdate) window.location.reload();
+        });
+        window.addEventListener("load", async () => {
+          try {
+            swRegistration = await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
+            watchServiceWorker(swRegistration);
+            refreshInstallState();
+            await checkForUpdates(false);
+            if (swRegistration.active) {
+              setPwaStatus(isRunningInstalled() ? "Als App installiert · Version " + APP_VERSION : "PWA bereit · Version " + APP_VERSION,
+                "Offline-Nutzung aktiv. Updates werden beim Öffnen, manuell und regelmäßig geprüft.");
+            }
+          } catch (error) {
+            setPwaStatus("PWA konnte nicht aktiviert werden",
+              "Die App funktioniert weiterhin online. Bitte später neu laden.", "checking");
+          }
+        });
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "visible" && Date.now() - lastUpdateCheck > 5 * 60 * 1000) {
+            checkForUpdates(false);
+          }
+        });
+        window.setInterval(() => checkForUpdates(false), 30 * 60 * 1000);
+      } else {
+        setPwaStatus("PWA nicht verfügbar",
+          "Bitte die App über HTTPS in einem aktuellen Browser öffnen.", "checking");
+      }
+
+      renderAll();
     })();
   </script>
 </body>
