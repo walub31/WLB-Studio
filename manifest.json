@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "+WLB+ Studio",
-  "short_name": "+WLB+",
-  "description": "Musik, Videos und kreative Einblicke von +WLB+.",
+  "name": "+WLB+ Studio Organizer",
+  "short_name": "+WLB+ Studio",
+  "description": "Songprojekte, Songideen und Studio-Equipment einfach organisieren.",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
@@ -10,7 +10,7 @@
   "orientation": "any",
   "background_color": "#101011",
   "theme_color": "#101011",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "icons": [
     {
       "src": "./icons/wlb-studio-192.jpg",
