@@ -1,52 +1,42 @@
-# +WLB+ Studio — Version 0.1.2
+# +WLB+ Studio Organizer — Version 0.2.0
 
-Eine kleine, mobile-freundliche Künstler-App für +WLB+. Sie ist bewusst kein Musikproduktionsprogramm und keine große Verwaltungssoftware.
+Eine kleine, persönliche Organizer-App für ein Musikstudio. **Keine zweite Künstler-Website und kein Musikproduktionsprogramm.**
 
-## Inhalt
+## Funktionen
 
-- Direkter Zugang zur offiziellen Website, zum Spotify-Künstlerprofil und zum YouTube-Kanal.
-- Spotify-Player wird erst nach einem Klick geladen.
-- Ausgewählte YouTube-Titel und Link zum offiziellen Kanal.
-- Kurzer Überblick über den beschriebenen kreativen Ablauf: Text, Gitarre, DAW und KI als Werkzeug.
-- Lokales Songideen-Notizfeld.
-- PWA-Grundausstattung mit App-Manifest und Offline-Cache.
-- Neues Original-App-Symbol aus dem vom Nutzer gelieferten Bild mit Gitarre, rotem Rahmen, Audio-Waveform und +WLB+-Wortmarke.
+- **Übersicht:** Anzahl der Songprojekte, Ideen und Geräte sowie die letzten Einträge.
+- **Songs:** Arbeitstitel, Status und kurze Notizen zu eigenen Musikprojekten.
+- **Ideen:** Textzeilen, Melodie-Ideen, Prompts und spontane Einfälle sammeln.
+- **Equipment:** Gitarren, Mischpulte und weitere Geräte bei Bedarf eintragen.
+- **Externe Schnelllinks:** Die bestehende Website, Spotify und YouTube werden nur verlinkt; ihre Inhalte werden nicht nachgebaut.
 
-## Root-Struktur
+## Speicherung und Datenschutz
 
-`index.html` liegt direkt im Repository-Hauptverzeichnis und enthält Layout, Styles und App-Logik. `manifest.json`, `sw.js`, `icons/` und `.github/workflows/` liegen ebenfalls direkt an den vorgesehenen Root-Pfaden. Es gibt keinen zusätzlichen Projekt-Unterordner.
+Alle Einträge werden lokal im Browser auf dem jeweiligen Gerät gespeichert. Es gibt keine Anmeldung, keinen Server und keine automatische Cloud-Synchronisierung. Die Einträge sind daher nicht automatisch auf anderen Geräten verfügbar. Browserdaten sollten nicht gelöscht werden, wenn die Einträge erhalten bleiben sollen.
+
+## Installation
+
+Die App ist als PWA vorbereitet und kann auf einem iPhone über Safari → Teilen → Zum Home-Bildschirm hinzugefügt werden.
 
 ## GitHub Pages
 
 Repository: https://github.com/walub31/WLB-Studio
 
-GitHub Pages ist für dieses Repository aktiviert. Der Workflow `.github/workflows/deploy.yml` veröffentlicht die App automatisch bei Pushes auf `main`.
+Die Website-Dateien liegen direkt im Repository-Hauptverzeichnis. Der Actions-Workflow veröffentlicht Änderungen auf dem Branch `main`.
 
-Erwartete App-Adresse: https://walub31.github.io/WLB-Studio/
-
-## Hinweise
-
-- Spotify und YouTube sind externe Dienste.
-- Der Spotify-Player wird erst nach bewusster Betätigung geladen.
-- Notizen werden nur lokal auf diesem Gerät gespeichert und nicht synchronisiert.
-- Die App ist statisch und benötigt keine Zugangsdaten, API-Schlüssel oder ein Backend.
-- Künstlerfotos sowie Album- und Videografiken werden von https://wlb-music.com geladen.
+App: https://walub31.github.io/WLB-Studio/
 
 ## Versionshistorie
 
+### 0.2.0 — Organizer statt Künstler-Website
+- Künstler-Startseite, Albumdarstellung, Video-Kacheln und Studio-Story entfernt.
+- Eigenständige Organizer-Oberfläche mit Übersicht, Songs, Ideen und Equipment erstellt.
+- Lokale Speicherung der Einträge im Browser integriert.
+- Website, Spotify und YouTube auf kleine externe Schnelllinks reduziert.
+- PWA-Cache und sichtbare Versionsnummer aktualisiert.
+
 ### 0.1.2 — Original-App-Symbol
-- Vom Nutzer ausgewähltes Originalmotiv als App-Symbol übernommen.
-- Icon-Datei auf 192 × 192 skaliert und als JPEG optimiert.
-- Manifest, HTML-Icon-Verweise und Service-Worker-Cache aktualisiert.
+- Vom Nutzer ausgewähltes +WLB+-Motiv als App-Symbol integriert.
 
-### 0.1.1 — Neues +WLB+-Branding
-- App-Name vereinheitlicht.
-- Neues App-Symbol und passende PWA-Icon-Größen integriert.
-- Cache-Version aktualisiert.
-
-### 0.1.0 — Erste Basisversion
-- +WLB+ Startseite im dunklen Studio-Look.
-- Spotify-Künstlerprofil und zustimmungsbasierter Player.
-- Ausgewählte YouTube-Titel und offizieller Kanal.
-- Kreativer Studio-Bereich und lokale Songideen-Notiz.
-- PWA-Manifest, Offline-Grundcache und GitHub-Pages-Workflow.
+### 0.1.1 — +WLB+-Branding
+- App-Name und Branding vereinheitlicht.
