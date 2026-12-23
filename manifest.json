@@ -8,9 +8,9 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#101011",
-  "theme_color": "#101011",
-  "version": "0.2.1",
+  "background_color": "#11161a",
+  "theme_color": "#11161a",
+  "version": "0.3.0",
   "icons": [
     {
       "src": "./icons/wlb-studio-192.jpg",
