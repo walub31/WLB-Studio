@@ -4,106 +4,416 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101011">
-  <meta name="app-version" content="0.1.2">
-  <meta name="description" content="+WLB+ Studio — Musik, Emotionen, Geschichten. Songs, Videos und Einblicke in den kreativen Weg.">
+  <meta name="app-version" content="0.2.0">
+  <meta name="description" content="+WLB+ Studio Organizer – Songprojekte, Songideen und Studio-Equipment einfach organisieren.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="+WLB+ Studio">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./icons/wlb-studio-192.jpg" type="image/jpeg">
   <link rel="apple-touch-icon" href="./icons/wlb-studio-192.jpg">
-  <title>+WLB+ Studio</title>
+  <title>+WLB+ Studio Organizer</title>
   <style>
-    :root{color-scheme:dark;--bg:#101011;--panel:#19191c;--text:#f4f1ef;--muted:#aaa4a2;--red:#c43e43;--line:#ffffff18;--max:1120px}
-    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}button,textarea{font:inherit}.skip{position:absolute;left:-10000px}.skip:focus{left:10px;top:10px;z-index:99;background:white;color:black;padding:10px}
-    .bar{height:70px;position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - var(--max))/2));background:#101011ed;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}.logo{font-size:25px;font-weight:900;letter-spacing:-1.8px}.logo b{color:#e15b52}.nav{display:flex;gap:26px;color:#c8c3c0;font-size:13px}.nav a:hover,.link:hover{color:white}.pill,.btn{border:1px solid var(--line);border-radius:999px;padding:9px 15px;background:#1d1d20;color:var(--text);font-size:12px;font-weight:700;cursor:pointer}
-    .hero{min-height:640px;position:relative;display:flex;align-items:center;overflow:hidden;padding:70px max(24px,calc((100vw - var(--max))/2));background:#181719}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#09090bf2 0%,#09090bbd 48%,#09090b20 100%),linear-gradient(0deg,#09090b99,transparent 55%),url("https://wlb-music.com/assets/making-guitar.webp") center 38%/cover}.hero-content{position:relative;max-width:620px}.eyebrow,.kicker{font-size:10px;letter-spacing:2px;color:#d3a29a;font-weight:800}.hero h1{font-size:clamp(54px,8vw,88px);line-height:.98;letter-spacing:-5px;margin:22px 0}.hero h1 em{font-style:normal;color:#e3a18e}.lead{max-width:440px;color:#d2cecb;font-size:17px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}.btn.primary{background:var(--red);border-color:var(--red)}.btn:hover{filter:brightness(1.15)}.hero-note{color:#aaa;font-size:11px;letter-spacing:2px}.wrap{max-width:var(--max);margin:auto;padding:86px 24px}.heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:32px}.heading h2,.studio h2,.ideas h2{font-size:clamp(32px,4vw,47px);letter-spacing:-2px;line-height:1.1;margin:7px 0 12px}.muted{color:var(--muted);max-width:560px;font-size:14px}.link{color:#e3a18e;font-size:12px;font-weight:800;border-bottom:1px solid #e3a18e88;padding-bottom:4px;white-space:nowrap}
-    .grid{display:grid;grid-template-columns:1fr 1.15fr;gap:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}.cover{aspect-ratio:16/9;background:#252326 url("https://wlb-music.com/assets/nad-szczytami.webp") center/cover}.cardbody{padding:24px}.tag{color:#c7a19a;font-size:10px;font-weight:800;letter-spacing:1.7px}.card h3{margin:5px 0 8px;font-size:22px}.card p{color:var(--muted);font-size:13px}.spotify{padding:24px}.spotify-top{display:flex;align-items:center;gap:13px}.spotify-badge{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#17683b;color:#fff;font-size:23px}.placeholder{border:1px solid var(--line);border-radius:14px;padding:22px;background:#202023;margin-top:18px}.placeholder p{color:var(--muted);font-size:12px}.spotify-frame{width:100%;height:352px;border:0;border-radius:14px;margin-top:14px}.videos{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.video{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:21px;min-height:160px;display:flex;flex-direction:column;justify-content:space-between}.video:hover{border-color:#c94c4c}.play{font-size:28px;color:#e16a61}.video h3{font-size:17px;line-height:1.3;margin:10px 0}.video small{color:#e3a18e;font-size:11px;font-weight:800}
-    .studio{display:grid;grid-template-columns:1fr 1fr;background:#19191c}.studio-photo{min-height:500px;background:url("https://wlb-music.com/assets/making-guitar.webp") center/cover}.studio-copy{padding:70px clamp(25px,5vw,68px)}.step{display:flex;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}.step b{color:#e3a18e;font-size:12px}.step h3{font-size:14px;margin:0}.step p{font-size:12px;color:var(--muted);margin:3px 0 0}.ideas{display:grid;grid-template-columns:.8fr 1.2fr;gap:26px;background:linear-gradient(135deg,#202023,#151517);border:1px solid var(--line);border-radius:20px;padding:30px}.ideas textarea{width:100%;min-height:120px;resize:vertical;border-radius:12px;border:1px solid var(--line);background:#101011;color:var(--text);padding:14px}.ideas label{display:block;font-size:12px;font-weight:700;margin-bottom:8px}.save-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}.status{font-size:11px;color:var(--muted)}footer{text-align:center;border-top:1px solid var(--line);padding:40px 20px;background:#0b0b0c}footer p{font-size:10px;letter-spacing:2px;color:#9e8d89}footer small{color:#777;font-size:10px}.footlinks{display:flex;justify-content:center;gap:20px;font-size:12px;margin:18px}
-    @media(max-width:760px){.bar{padding:0 18px}.nav{gap:14px;font-size:11px}.nav a:nth-child(3){display:none}.hero{min-height:600px;padding:65px 22px}.hero:before{background:linear-gradient(90deg,#09090bed,#09090b8a 85%),linear-gradient(0deg,#09090bbd,transparent 60%),url("https://wlb-music.com/assets/making-guitar.webp") 60% center/cover}.grid,.studio,.ideas{grid-template-columns:1fr}.wrap{padding:65px 19px}.studio-photo{min-height:290px}.studio-copy{padding:48px 23px}.videos{grid-template-columns:1fr}.video{min-height:130px}.heading{display:block}.heading .link{display:inline-block;margin-top:15px}}
-    @media(max-width:460px){.bar{height:64px}.logo{font-size:22px}.nav{gap:11px}.nav a{font-size:10px}.pill{padding:8px 10px;font-size:10px}.hero h1{font-size:57px;letter-spacing:-3.6px}.lead{font-size:14px}.actions .btn{font-size:11px;padding:11px 13px}.wrap{padding:58px 17px}.ideas{padding:22px 17px}.save-row{align-items:flex-start;flex-direction:column}.footlinks{gap:14px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+    :root{
+      color-scheme:dark;
+      --bg:#101011;--surface:#19191c;--surface-2:#202024;--line:#ffffff16;
+      --text:#f4f1ef;--muted:#a8a3a1;--red:#cf4948;--red-soft:#351c1d;
+      --green:#77c69b;--amber:#e3b46d;--radius:18px;--max:920px;
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);min-height:100vh}
+    button,input,textarea,select{font:inherit}
+    button{cursor:pointer}
+    a{color:inherit;text-decoration:none}
+    .app{max-width:var(--max);margin:0 auto;padding:0 20px 104px}
+    .topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:12px;min-width:0}
+    .brand img{width:44px;height:44px;border-radius:12px;object-fit:cover;border:1px solid #d34b4938}
+    .brand-name{font-size:20px;font-weight:900;letter-spacing:-1px;line-height:1.05}
+    .brand-sub{display:block;color:var(--muted);font-size:9px;letter-spacing:1.8px;font-weight:750;margin-top:5px}
+    .local-state{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px;white-space:nowrap}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px #77c69b70}
+    .intro{padding:34px 0 22px}
+    .eyebrow{font-size:10px;letter-spacing:2px;color:#dc8980;font-weight:800}
+    h1{font-size:clamp(30px,5vw,43px);line-height:1.05;letter-spacing:-1.9px;margin:9px 0 10px}
+    .intro p{margin:0;color:var(--muted);font-size:14px}
+    .tabs{display:flex;gap:7px;overflow-x:auto;padding:5px 0 18px;scrollbar-width:none}
+    .tabs::-webkit-scrollbar{display:none}
+    .tab{border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);padding:10px 15px;font-size:12px;font-weight:750;white-space:nowrap}
+    .tab[aria-selected="true"]{color:white;background:var(--red-soft);border-color:#b94a4b70}
+    .panel[hidden]{display:none}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:10px 0 18px}
+    .section-head h2{font-size:23px;letter-spacing:-.7px;margin:0}
+    .section-head p{font-size:12px;color:var(--muted);margin:5px 0 0}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 25px}
+    .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:17px}
+    .stat-label{font-size:11px;color:var(--muted)}
+    .stat-number{font-size:28px;font-weight:850;letter-spacing:-1px;margin-top:6px}
+    .quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 25px}
+    .quick{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:17px;text-align:left;color:var(--text);min-height:112px}
+    .quick:hover{border-color:#c94c4c80;background:#201c1e}
+    .quick-icon{width:34px;height:34px;border-radius:11px;background:var(--red-soft);display:grid;place-items:center;color:#f0a29b;font-size:17px;margin-bottom:12px}
+    .quick strong{display:block;font-size:13px}
+    .quick small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+    .list{display:grid;gap:10px}
+    .item{border:1px solid var(--line);background:var(--surface);border-radius:15px;padding:15px 16px;min-width:0}
+    .item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+    .item-title{font-size:14px;font-weight:750;overflow-wrap:anywhere}
+    .item-meta{font-size:11px;color:var(--muted);margin-top:4px}
+    .item-note{font-size:12px;color:#c5bfbd;margin:10px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+    .item-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}
+    .status-select{background:#242428;color:#e8e4e2;border:1px solid var(--line);border-radius:9px;padding:6px 8px;font-size:10px;max-width:125px}
+    .icon-button{width:32px;height:32px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--muted);font-size:16px;line-height:1}
+    .icon-button:hover{border-color:#c94c4c;color:#ffaaa3}
+    .empty{border:1px dashed #ffffff25;border-radius:15px;padding:28px 18px;text-align:center;color:var(--muted);font-size:12px}
+    .empty-icon{font-size:23px;margin-bottom:7px;opacity:.8}
+    .form-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:12px 0 20px}
+    .form-title{font-size:13px;font-weight:800;margin:0 0 14px}
+    .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .field{display:grid;gap:6px;margin-bottom:12px;min-width:0}
+    .field.full{grid-column:1/-1}
+    label{font-size:11px;color:#d4cecb;font-weight:700}
+    input,textarea,select{width:100%;border:1px solid #ffffff20;background:#111113;color:var(--text);border-radius:11px;padding:11px 12px;font-size:13px;outline:none}
+    input:focus,textarea:focus,select:focus{border-color:#d15b55;box-shadow:0 0 0 3px #d15b551a}
+    textarea{min-height:88px;resize:vertical;line-height:1.5}
+    input::placeholder,textarea::placeholder{color:#777273}
+    .primary{border:0;border-radius:11px;background:var(--red);color:white;padding:11px 16px;font-size:12px;font-weight:800}
+    .primary:hover{filter:brightness(1.12)}
+    .form-footer{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .hint{font-size:10px;color:var(--muted)}
+    .online{margin-top:30px;padding:17px 0;border-top:1px solid var(--line)}
+    .online-title{font-size:10px;letter-spacing:1.7px;color:var(--muted);font-weight:800;margin-bottom:11px}
+    .online-links{display:flex;flex-wrap:wrap;gap:8px}
+    .online-links a{border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:11px;color:#ddd5d2}
+    .online-links a:hover{border-color:#c94c4c;color:white}
+    .foot{font-size:10px;color:#777273;text-align:center;padding:22px 0 10px}
+    .toast{position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#29292d;border:1px solid var(--line);border-radius:999px;padding:10px 16px;color:#fff;font-size:11px;box-shadow:0 10px 30px #0007;z-index:20;opacity:0;pointer-events:none;transition:opacity .18s}
+    .toast.show{opacity:1}
+    .bottom-note{display:flex;justify-content:center;position:fixed;bottom:0;left:0;right:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#101011ed;border-top:1px solid var(--line);backdrop-filter:blur(12px);z-index:9;color:#8f8987;font-size:10px}
+    @media(max-width:620px){
+      .app{padding:0 15px calc(105px + env(safe-area-inset-bottom))}
+      .topbar{height:68px}.brand img{width:39px;height:39px}.brand-name{font-size:18px}.local-state{font-size:9px}
+      .intro{padding:28px 0 18px}.stats{gap:8px}.stat{padding:13px}.stat-number{font-size:24px}.stat-label{font-size:10px}
+      .quick-grid{gap:8px}.quick{padding:13px;min-height:108px}.quick strong{font-size:12px}.quick small{font-size:10px}
+      .section-head h2{font-size:21px}
+    }
+    @media(max-width:420px){
+      .field-grid{grid-template-columns:1fr}.field.full{grid-column:auto}
+      .quick-grid{grid-template-columns:1fr 1fr}.quick:last-child{grid-column:1/-1;min-height:94px}
+      .item-actions{flex-wrap:wrap;justify-content:flex-end}
+    }
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
   </style>
 </head>
 <body>
-  <a class="skip" href="#main">Zum Inhalt springen</a>
-  <header class="bar">
-    <a class="logo" href="#start" aria-label="+WLB+ Startseite">+WLB<span>+</span></a>
-    <nav class="nav" aria-label="Hauptnavigation"><a href="#musik">Musik</a><a href="#videos">Videos</a><a href="#studio">Studio</a><a href="#ideen">Ideen</a></nav>
-    <button class="pill" id="install" type="button">Als App nutzen</button>
-  </header>
-  <main id="main">
-    <section class="hero" id="start">
-      <div class="hero-content">
-        <p class="eyebrow">UNABHÄNGIGE MUSIK · +WLB+</p>
-        <h1>Musik.<br><em>Emotionen.</em><br>Geschichten.</h1>
-        <p class="lead">Ein persönlicher Ort für Songs, Videos und die Geschichten hinter der Musik.</p>
-        <div class="actions">
-          <a class="btn primary" href="https://open.spotify.com/artist/6Vf5k9H8H45DoNIDqo0fPg" target="_blank" rel="noopener">Auf Spotify hören ↗</a>
-          <a class="btn" href="https://www.youtube.com/channel/UCnJc6DHMcfnqxm564DxCCaQ/videos" target="_blank" rel="noopener">YouTube-Kanal ↗</a>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img src="./icons/wlb-studio-192.jpg" alt="+WLB+ Symbol" width="44" height="44">
+        <div><div class="brand-name">+WLB+</div><span class="brand-sub">STUDIO ORGANIZER</span></div>
+      </div>
+      <div class="local-state"><span class="dot"></span><span id="saveState">Lokal gespeichert</span></div>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow">PERSÖNLICHE STUDIO-ZENTRALE</div>
+      <h1>Alles an einem Ort.</h1>
+      <p>Songprojekte, Ideen und Equipment – einfach festhalten und wiederfinden.</p>
+    </section>
+
+    <nav class="tabs" aria-label="Studio-Bereiche">
+      <button class="tab" data-tab="overview" aria-selected="true">Übersicht</button>
+      <button class="tab" data-tab="projects" aria-selected="false">Songs</button>
+      <button class="tab" data-tab="ideas" aria-selected="false">Ideen</button>
+      <button class="tab" data-tab="equipment" aria-selected="false">Equipment</button>
+    </nav>
+
+    <main>
+      <section class="panel" id="panel-overview">
+        <div class="section-head">
+          <div><h2>Dein Überblick</h2><p>Was gerade in deinem Studio los ist.</p></div>
         </div>
-        <p class="hero-note">MUZYKA · EMOCJE · HISTORIE</p>
+        <div class="stats">
+          <div class="stat"><div class="stat-label">Songprojekte</div><div class="stat-number" id="projectCount">0</div></div>
+          <div class="stat"><div class="stat-label">Songideen</div><div class="stat-number" id="ideaCount">0</div></div>
+          <div class="stat"><div class="stat-label">Geräte</div><div class="stat-number" id="equipmentCount">0</div></div>
+        </div>
+        <div class="section-head"><div><h2>Schnellzugriff</h2><p>Direkt das Richtige öffnen.</p></div></div>
+        <div class="quick-grid">
+          <button class="quick" data-open-tab="projects"><span class="quick-icon">♫</span><strong>Songprojekt</strong><small>Neues Projekt festhalten</small></button>
+          <button class="quick" data-open-tab="ideas"><span class="quick-icon">✎</span><strong>Songidee</strong><small>Gedanken notieren</small></button>
+          <button class="quick" data-open-tab="equipment"><span class="quick-icon">🎛</span><strong>Equipment</strong><small>Gerät hinzufügen</small></button>
+        </div>
+        <div class="section-head"><div><h2>Zuletzt angelegt</h2><p>Deine letzten Einträge auf einen Blick.</p></div></div>
+        <div class="list" id="recentList"></div>
+      </section>
+
+      <section class="panel" id="panel-projects" hidden>
+        <div class="section-head"><div><h2>Songprojekte</h2><p>Eigene Songs und Aufnahmen organisieren.</p></div></div>
+        <form class="form-card" id="projectForm">
+          <h3 class="form-title">Neues Songprojekt</h3>
+          <div class="field-grid">
+            <div class="field"><label for="projectTitle">Songtitel / Arbeitstitel</label><input id="projectTitle" name="title" maxlength="90" placeholder="z. B. Neuer Song" required></div>
+            <div class="field"><label for="projectStatus">Status</label><select id="projectStatus" name="status"><option>Idee</option><option>In Arbeit</option><option>Aufnahme</option><option>Mixing</option><option>Fertig</option></select></div>
+            <div class="field full"><label for="projectNote">Notiz (optional)</label><textarea id="projectNote" name="note" maxlength="1200" placeholder="Text, Gitarrenpart, Vocal-Aufnahme, KI-Version …"></textarea></div>
+          </div>
+          <div class="form-footer"><span class="hint">Wird nur auf diesem Gerät gespeichert.</span><button class="primary" type="submit">Projekt speichern</button></div>
+        </form>
+        <div class="list" id="projectList"></div>
+      </section>
+
+      <section class="panel" id="panel-ideas" hidden>
+        <div class="section-head"><div><h2>Songideen</h2><p>Textzeilen, Melodien, Prompts oder spontane Einfälle sammeln.</p></div></div>
+        <form class="form-card" id="ideaForm">
+          <h3 class="form-title">Neue Idee festhalten</h3>
+          <div class="field"><label for="ideaText">Deine Idee</label><textarea id="ideaText" name="text" maxlength="2000" placeholder="Ein Satz, ein Refrain, ein KI-Prompt oder eine Melodie-Idee …" required></textarea></div>
+          <div class="form-footer"><span class="hint">Kann später in ein Songprojekt übernommen werden.</span><button class="primary" type="submit">Idee speichern</button></div>
+        </form>
+        <div class="list" id="ideaList"></div>
+      </section>
+
+      <section class="panel" id="panel-equipment" hidden>
+        <div class="section-head"><div><h2>Studio-Equipment</h2><p>Gitarren, Mischpulte und weitere Geräte – nur das eintragen, was sinnvoll ist.</p></div></div>
+        <form class="form-card" id="equipmentForm">
+          <h3 class="form-title">Gerät hinzufügen</h3>
+          <div class="field-grid">
+            <div class="field"><label for="gearName">Name des Geräts</label><input id="gearName" name="name" maxlength="90" placeholder="z. B. Les Paul, X32 …" required></div>
+            <div class="field"><label for="gearType">Kategorie</label><select id="gearType" name="type"><option>Gitarre</option><option>Mischpult</option><option>Mikrofon</option><option>Verstärker</option><option>Effektgerät</option><option>Keyboard / Synthesizer</option><option>Sonstiges</option></select></div>
+            <div class="field full"><label for="gearDetails">Modell / Notiz (optional)</label><input id="gearDetails" name="details" maxlength="140" placeholder="Hersteller, Modell oder Standort"></div>
+          </div>
+          <div class="form-footer"><span class="hint">Keine Pflicht zur vollständigen Inventarliste.</span><button class="primary" type="submit">Gerät speichern</button></div>
+        </form>
+        <div class="list" id="equipmentList"></div>
+      </section>
+    </main>
+
+    <section class="online">
+      <div class="online-title">MUSIK ONLINE</div>
+      <div class="online-links">
+        <a href="https://wlb-music.com" target="_blank" rel="noopener">Website ↗</a>
+        <a href="https://open.spotify.com/artist/6Vf5k9H8H45DoNIDqo0fPg" target="_blank" rel="noopener">Spotify ↗</a>
+        <a href="https://www.youtube.com/channel/UCnJc6DHMcfnqxm564DxCCaQ/videos" target="_blank" rel="noopener">YouTube ↗</a>
       </div>
     </section>
-    <section class="wrap" id="musik">
-      <div class="heading"><div><p class="kicker">01 — ENTDECKEN</p><h2>Seine Musik.</h2><p class="muted">Alben, Singles und Songs von +WLB+ — direkt bei Spotify entdecken oder seine Künstlerseite besuchen.</p></div><a class="link" href="https://open.spotify.com/artist/6Vf5k9H8H45DoNIDqo0fPg" target="_blank" rel="noopener">Spotify öffnen ↗</a></div>
-      <div class="grid">
-        <article class="card"><div class="cover" role="img" aria-label="Albumcover Nad szczytami"></div><div class="cardbody"><span class="tag">+WLB+ · ALBUM</span><h3>Nad szczytami</h3><p>Eine persönliche Geschichte, erzählt in Musik.</p><a class="link" href="https://open.spotify.com/artist/6Vf5k9H8H45DoNIDqo0fPg" target="_blank" rel="noopener">Bei Spotify entdecken ↗</a></div></article>
-        <article class="card spotify"><div class="spotify-top"><div class="spotify-badge">♫</div><div><span class="tag">MUSIK STREAMEN</span><h3>+WLB+ auf Spotify</h3></div></div><p class="muted">Der Player wird erst geladen, wenn du ihn startest.</p><div class="placeholder" id="spotifyPlaceholder"><p>Alben, Singles und Songs im eingebetteten Player hören.</p><button class="btn primary" id="loadSpotify" type="button">Spotify-Player laden</button></div><iframe class="spotify-frame" id="spotifyFrame" title="+WLB+ auf Spotify" data-src="https://open.spotify.com/embed/artist/6Vf5k9H8H45DoNIDqo0fPg?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" hidden></iframe><p class="status">Beim Laden wird eine Verbindung zu Spotify hergestellt.</p></article>
-      </div>
-    </section>
-    <section class="wrap" id="videos">
-      <div class="heading"><div><p class="kicker">02 — ANSEHEN</p><h2>Musik in Bildern.</h2><p class="muted">Drei Titel als schneller Einstieg. Ein Klick öffnet die YouTube-Suche; auf dem Kanal findest du alle Videos.</p></div><a class="link" href="https://www.youtube.com/channel/UCnJc6DHMcfnqxm564DxCCaQ/videos" target="_blank" rel="noopener">Alle Videos ↗</a></div>
-      <div class="videos">
-        <a class="video" href="https://www.youtube.com/results?search_query=%22PRZY+GROBIE+USIAD%C5%81EM+TATO%22+%2BWLB%2B" target="_blank" rel="noopener"><span class="play">▶</span><div><h3>Przy grobie usiadłem Tato</h3><small>AUF YOUTUBE FINDEN ↗</small></div></a>
-        <a class="video" href="https://www.youtube.com/results?search_query=%22PO+CO+TEN+%C5%9AWIAT%22+%2BWLB%2B" target="_blank" rel="noopener"><span class="play">▶</span><div><h3>Po co ten świat</h3><small>AUF YOUTUBE FINDEN ↗</small></div></a>
-        <a class="video" href="https://www.youtube.com/results?search_query=%22POD+WIATR+I+MG%C5%81%C4%98%22+%2BWLB%2B" target="_blank" rel="noopener"><span class="play">▶</span><div><h3>Pod wiatr i mgłę</h3><small>AUF YOUTUBE FINDEN ↗</small></div></a>
-      </div>
-    </section>
-    <section class="studio" id="studio">
-      <div class="studio-photo" role="img" aria-label="+WLB+ mit Gitarre"></div>
-      <div class="studio-copy"><p class="kicker">03 — DER WEG ZUM SONG</p><h2>Von der ersten Zeile bis zum letzten Ton.</h2><p class="muted">Texte, Gitarre, Studio und KI — jedes Werkzeug hilft dabei, eine eigene musikalische Idee weiterzuentwickeln.</p>
-        <div class="step"><b>01</b><div><h3>Die ersten Worte</h3><p>Ein Gedanke, ein Gedicht oder eine Erinnerung wird zum ersten Entwurf.</p></div></div>
-        <div class="step"><b>02</b><div><h3>Gitarre & Gefühl</h3><p>Melodie, Stimmung und Text werden mit der Gitarre weiterentwickelt.</p></div></div>
-        <div class="step"><b>03</b><div><h3>Im Studio arrangiert</h3><p>Im DAW entstehen Arrangement und Klang mit eigenen Aufnahmen.</p></div></div>
-        <div class="step"><b>04</b><div><h3>KI als Werkzeug</h3><p>KI unterstützt den kreativen Prozess — die künstlerische Richtung bleibt persönlich.</p></div></div>
-        <a class="link" href="https://wlb-music.com" target="_blank" rel="noopener">Mehr über +WLB+ ↗</a>
-      </div>
-    </section>
-    <section class="wrap" id="ideen">
-      <div class="ideas"><div><p class="kicker">04 — FESTHALTEN</p><h2>Eine Idee im Kopf?</h2><p class="muted">Ein kurzer Gedanke, eine Textzeile oder ein Songtitel. Hier kannst du etwas notieren und auf diesem Gerät speichern.</p></div>
-        <div><label for="idea">Deine Notiz</label><textarea id="idea" rows="4" placeholder="Ein paar Worte reichen schon …"></textarea><div class="save-row"><span class="status" id="status">Nur auf diesem Gerät gespeichert.</span><button class="btn primary" id="save" type="button">Notiz speichern</button></div></div>
-      </div>
-    </section>
-  </main>
-  <footer><a class="logo" href="#start">+WLB<span>+</span></a><p>MUZYKA · EMOCJE · HISTORIE</p><div class="footlinks"><a href="https://wlb-music.com" target="_blank" rel="noopener">Website</a><a href="https://open.spotify.com/artist/6Vf5k9H8H45DoNIDqo0fPg" target="_blank" rel="noopener">Spotify</a><a href="https://www.youtube.com/channel/UCnJc6DHMcfnqxm564DxCCaQ/videos" target="_blank" rel="noopener">YouTube</a></div><small>+WLB+ Studio · Version 0.1.2</small></footer>
+    <footer class="foot">+WLB+ Studio Organizer · Version 0.2.0 · Deine Einträge bleiben auf diesem Gerät.</footer>
+  </div>
+
+  <div class="bottom-note">Privat gespeichert · Keine Anmeldung · Keine Cloud</div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script>
     (() => {
-      const byId = id => document.getElementById(id);
-      byId('loadSpotify').addEventListener('click', () => {
-        const frame = byId('spotifyFrame');
-        frame.src = frame.dataset.src;
-        frame.hidden = false;
-        byId('spotifyPlaceholder').hidden = true;
-      });
-      const field = byId('idea'), status = byId('status'), key = 'wlb-studio-idea-v1';
-      try { field.value = localStorage.getItem(key) || ''; } catch (_) { status.textContent = 'Lokaler Speicher ist nicht verfügbar.'; }
-      byId('save').addEventListener('click', () => {
-        try { localStorage.setItem(key, field.value); status.textContent = 'Gespeichert auf diesem Gerät ✓'; }
-        catch (_) { status.textContent = 'Speichern war nicht möglich. Bitte Browser-Einstellungen prüfen.'; }
-      });
-      let promptEvent = null;
-      const install = byId('install');
-      window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); promptEvent = event; });
-      install.addEventListener('click', async () => {
-        if (!promptEvent) {
-          alert(/iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'Auf dem iPhone: In Safari auf „Teilen“ tippen und „Zum Home-Bildschirm“ wählen.' : 'Öffne das Browser-Menü und wähle „Installieren“ oder „Zum Startbildschirm hinzufügen“, falls angeboten.');
+      "use strict";
+      const STORAGE_KEY = "wlb-studio-organizer-v1";
+      const emptyData = () => ({projects:[],ideas:[],equipment:[]});
+      const get = id => document.getElementById(id);
+      let data = loadData();
+      let toastTimer;
+
+      function loadData() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+          if (!saved || typeof saved !== "object") return emptyData();
+          return {
+            projects: Array.isArray(saved.projects) ? saved.projects : [],
+            ideas: Array.isArray(saved.ideas) ? saved.ideas : [],
+            equipment: Array.isArray(saved.equipment) ? saved.equipment : []
+          };
+        } catch (error) {
+          get("saveState").textContent = "Speicher nicht verfügbar";
+          return emptyData();
+        }
+      }
+
+      function persist() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+          get("saveState").textContent = "Lokal gespeichert";
+          return true;
+        } catch (error) {
+          get("saveState").textContent = "Speichern fehlgeschlagen";
+          showToast("Speichern nicht möglich. Browser-Speicher prüfen.");
+          return false;
+        }
+      }
+
+      function uid() {
+        return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2);
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+          "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+        })[char]);
+      }
+
+      function formatDate(value) {
+        const date = new Date(value);
+        return Number.isNaN(date.getTime()) ? "" : date.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"numeric"});
+      }
+
+      function showToast(message) {
+        const toast = get("toast");
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2300);
+      }
+
+      function switchTab(name) {
+        document.querySelectorAll("[data-tab]").forEach(button => {
+          button.setAttribute("aria-selected", button.dataset.tab === name ? "true" : "false");
+        });
+        document.querySelectorAll(".panel").forEach(panel => {
+          panel.hidden = panel.id !== "panel-" + name;
+        });
+      }
+
+      function renderProjects() {
+        const root = get("projectList");
+        if (!data.projects.length) {
+          root.innerHTML = '<div class="empty"><div class="empty-icon">♫</div>Noch keine Songprojekte. Der erste Eintrag kann ein einfacher Arbeitstitel sein.</div>';
           return;
         }
-        promptEvent.prompt(); await promptEvent.userChoice; promptEvent = null;
+        root.innerHTML = data.projects.slice().reverse().map(item => {
+          const options = ["Idee","In Arbeit","Aufnahme","Mixing","Fertig"];
+          return '<article class="item"><div class="item-top"><div><div class="item-title">' + escapeHtml(item.title) + '</div><div class="item-meta">Angelegt am ' + formatDate(item.createdAt) + '</div></div><div class="item-actions"><select class="status-select" aria-label="Status für ' + escapeHtml(item.title) + '" data-project-status="' + escapeHtml(item.id) + '">' + options.map(option => '<option' + (item.status === option ? " selected" : "") + '>' + option + '</option>').join("") + '</select><button class="icon-button" type="button" aria-label="Projekt löschen" data-delete-project="' + escapeHtml(item.id) + '">×</button></div></div>' + (item.note ? '<p class="item-note">' + escapeHtml(item.note) + '</p>' : '') + '</article>';
+        }).join("");
+      }
+
+      function renderIdeas() {
+        const root = get("ideaList");
+        if (!data.ideas.length) {
+          root.innerHTML = '<div class="empty"><div class="empty-icon">✎</div>Dein Ideenbuch ist noch leer. Halte den nächsten Einfall einfach hier fest.</div>';
+          return;
+        }
+        root.innerHTML = data.ideas.slice().reverse().map(item =>
+          '<article class="item"><div class="item-top"><div><div class="item-title">Songidee</div><div class="item-meta">' + formatDate(item.createdAt) + '</div></div><button class="icon-button" type="button" aria-label="Idee löschen" data-delete-idea="' + escapeHtml(item.id) + '">×</button></div><p class="item-note">' + escapeHtml(item.text) + '</p></article>'
+        ).join("");
+      }
+
+      function renderEquipment() {
+        const root = get("equipmentList");
+        if (!data.equipment.length) {
+          root.innerHTML = '<div class="empty"><div class="empty-icon">🎛</div>Noch keine Geräte eingetragen. Du kannst ganz klein anfangen – zum Beispiel mit einer Gitarre oder einem Mischpult.</div>';
+          return;
+        }
+        root.innerHTML = data.equipment.slice().reverse().map(item =>
+          '<article class="item"><div class="item-top"><div><div class="item-title">' + escapeHtml(item.name) + '</div><div class="item-meta">' + escapeHtml(item.type) + (item.details ? " · " + escapeHtml(item.details) : "") + '</div></div><button class="icon-button" type="button" aria-label="Gerät löschen" data-delete-equipment="' + escapeHtml(item.id) + '">×</button></div></article>'
+        ).join("");
+      }
+
+      function renderOverview() {
+        get("projectCount").textContent = data.projects.length;
+        get("ideaCount").textContent = data.ideas.length;
+        get("equipmentCount").textContent = data.equipment.length;
+        const recent = [
+          ...data.projects.map(item => ({kind:"Songprojekt",title:item.title,date:item.createdAt,icon:"♫"})),
+          ...data.ideas.map(item => ({kind:"Songidee",title:item.text,date:item.createdAt,icon:"✎"})),
+          ...data.equipment.map(item => ({kind:"Equipment",title:item.name,date:item.createdAt,icon:"🎛"}))
+        ].sort((a,b) => new Date(b.date) - new Date(a.date)).slice(0,4);
+        get("recentList").innerHTML = recent.length ? recent.map(item =>
+          '<article class="item"><div class="item-top"><div><div class="item-title">' + escapeHtml(item.title.length > 78 ? item.title.slice(0,75) + "…" : item.title) + '</div><div class="item-meta">' + item.icon + " " + item.kind + " · " + formatDate(item.date) + '</div></div></div></article>'
+        ).join("") : '<div class="empty">Hier erscheinen deine zuletzt gespeicherten Einträge.</div>';
+      }
+
+      function renderAll() {
+        renderOverview();
+        renderProjects();
+        renderIdeas();
+        renderEquipment();
+      }
+
+      document.querySelectorAll("[data-tab]").forEach(button => {
+        button.addEventListener("click", () => switchTab(button.dataset.tab));
       });
-      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-        window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+      document.querySelectorAll("[data-open-tab]").forEach(button => {
+        button.addEventListener("click", () => switchTab(button.dataset.openTab));
+      });
+
+      get("projectForm").addEventListener("submit", event => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const title = get("projectTitle").value.trim();
+        if (!title) return;
+        data.projects.push({
+          id:uid(),title,
+          status:get("projectStatus").value,
+          note:get("projectNote").value.trim(),
+          createdAt:new Date().toISOString()
+        });
+        if (persist()) {
+          form.reset();
+          renderAll();
+          showToast("Songprojekt gespeichert");
+        }
+      });
+
+      get("ideaForm").addEventListener("submit", event => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const text = get("ideaText").value.trim();
+        if (!text) return;
+        data.ideas.push({id:uid(),text,createdAt:new Date().toISOString()});
+        if (persist()) {
+          form.reset();
+          renderAll();
+          showToast("Songidee gespeichert");
+        }
+      });
+
+      get("equipmentForm").addEventListener("submit", event => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const name = get("gearName").value.trim();
+        if (!name) return;
+        data.equipment.push({
+          id:uid(),name,
+          type:get("gearType").value,
+          details:get("gearDetails").value.trim(),
+          createdAt:new Date().toISOString()
+        });
+        if (persist()) {
+          form.reset();
+          renderAll();
+          showToast("Gerät gespeichert");
+        }
+      });
+
+      document.addEventListener("change", event => {
+        const id = event.target.dataset.projectStatus;
+        if (!id) return;
+        const project = data.projects.find(item => item.id === id);
+        if (!project) return;
+        project.status = event.target.value;
+        if (persist()) {
+          renderOverview();
+          showToast("Projektstatus aktualisiert");
+        }
+      });
+
+      document.addEventListener("click", event => {
+        const projectId = event.target.dataset.deleteProject;
+        const ideaId = event.target.dataset.deleteIdea;
+        const equipmentId = event.target.dataset.deleteEquipment;
+        if (projectId) {
+          data.projects = data.projects.filter(item => item.id !== projectId);
+          if (persist()) { renderAll(); showToast("Projekt gelöscht"); }
+        } else if (ideaId) {
+          data.ideas = data.ideas.filter(item => item.id !== ideaId);
+          if (persist()) { renderAll(); showToast("Idee gelöscht"); }
+        } else if (equipmentId) {
+          data.equipment = data.equipment.filter(item => item.id !== equipmentId);
+          if (persist()) { renderAll(); showToast("Gerät gelöscht"); }
+        }
+      });
+
+      renderAll();
+      if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+        window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {
+          get("saveState").textContent = "Online-Speicherung verfügbar";
+        }));
       }
     })();
   </script>
