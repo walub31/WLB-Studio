@@ -2,7 +2,7 @@
 
 ## 0.1.2 — 23.12.2026
 - Vom Nutzer ausgewähltes Originalmotiv als offizielles +WLB+-App-Symbol übernommen.
-- Icon-Asset optimiert und auf 256 × 256 gebracht.
+- Icon-Asset optimiert und auf 192 × 192 gebracht.
 - HTML-, PWA-Manifest- und Offline-Cache-Verweise aktualisiert.
 
 

@@ -36,7 +36,7 @@ Erwartete App-Adresse: https://walub31.github.io/WLB-Studio/
 
 ### 0.1.2 — Original-App-Symbol
 - Vom Nutzer ausgewähltes Originalmotiv als App-Symbol übernommen.
-- Icon-Datei auf 256 × 256 skaliert und als JPEG optimiert.
+- Icon-Datei auf 192 × 192 skaliert und als JPEG optimiert.
 - Manifest, HTML-Icon-Verweise und Service-Worker-Cache aktualisiert.
 
 ### 0.1.1 — Neues +WLB+-Branding

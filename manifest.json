@@ -13,8 +13,8 @@
   "version": "0.1.2",
   "icons": [
     {
-      "src": "./icons/wlb-studio-256.jpg",
-      "sizes": "256x256",
+      "src": "./icons/wlb-studio-192.jpg",
+      "sizes": "192x192",
       "type": "image/jpeg",
       "purpose": "any"
     }
