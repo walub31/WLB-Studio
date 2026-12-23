@@ -1,4 +1,4 @@
-# +WLB+ Studio Organizer — Version 0.2.1
+# +WLB+ Studio Organizer — Version 0.3.0
 
 Eine kleine, persönliche Organizer-App für ein Musikstudio. **Keine zweite Künstler-Website und kein Musikproduktionsprogramm.**
 
@@ -27,6 +27,11 @@ Die Website-Dateien liegen direkt im Repository-Hauptverzeichnis. GitHub Pages v
 App: https://walub31.github.io/WLB-Studio/
 
 ## Versionshistorie
+
+### 0.3.0 — Eigenständiges App-Design
+- Neutrale Graphit-/Petrol-Gestaltung ohne Anlehnung an die Künstler-Website.
+- Schlichte App-Kopfzeile statt Künstler-Logo im Interface.
+- Bestehende Organizer-Funktionen und lokale Datenstruktur beibehalten.
 
 ### 0.2.1 — Wartungsupdate
 - Verzeichnis geprüft; alle vorhandenen Dateien werden von App oder GitHub Pages benötigt.
