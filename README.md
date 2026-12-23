@@ -20,7 +20,7 @@ Eine kleine, mobile-freundliche Künstler-App für +WLB+. Sie ist bewusst kein M
 
 Repository: https://github.com/walub31/WLB-Studio
 
-Der Workflow `.github/workflows/deploy.yml` fordert die GitHub-Pages-Aktivierung automatisch an und veröffentlicht anschließend bei Pushes auf `main`.
+GitHub Pages ist für dieses Repository aktiviert. Der Workflow `.github/workflows/deploy.yml` veröffentlicht die App automatisch bei Pushes auf `main`.
 
 Erwartete App-Adresse: https://walub31.github.io/WLB-Studio/
 
