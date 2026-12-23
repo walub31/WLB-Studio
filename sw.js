@@ -1,5 +1,5 @@
-const CACHE_NAME = 'wlb-studio-v0.1.1';
-const CORE = ['./', './index.html', './manifest.json', './icons/wlb-studio-256.png'];
+const CACHE_NAME = 'wlb-studio-v0.1.2';
+const CORE = ['./', './index.html', './manifest.json', './icons/wlb-studio-256.jpg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE)));
   self.skipWaiting();

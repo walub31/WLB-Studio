@@ -1,4 +1,4 @@
-# +WLB+ Studio — Version 0.1.1
+# +WLB+ Studio — Version 0.1.2
 
 Eine kleine, mobile-freundliche Künstler-App für +WLB+. Sie ist bewusst kein Musikproduktionsprogramm und keine große Verwaltungssoftware.
 
@@ -10,7 +10,7 @@ Eine kleine, mobile-freundliche Künstler-App für +WLB+. Sie ist bewusst kein M
 - Kurzer Überblick über den beschriebenen kreativen Ablauf: Text, Gitarre, DAW und KI als Werkzeug.
 - Lokales Songideen-Notizfeld.
 - PWA-Grundausstattung mit App-Manifest und Offline-Cache.
-- Eigenes +WLB+-App-Symbol mit Gitarre und roter Audio-Waveform.
+- Neues Original-App-Symbol aus dem vom Nutzer gelieferten Bild mit Gitarre, rotem Rahmen, Audio-Waveform und +WLB+-Wortmarke.
 
 ## Root-Struktur
 
@@ -33,6 +33,11 @@ Erwartete App-Adresse: https://walub31.github.io/WLB-Studio/
 - Künstlerfotos sowie Album- und Videografiken werden von https://wlb-music.com geladen.
 
 ## Versionshistorie
+
+### 0.1.2 — Original-App-Symbol
+- Vom Nutzer ausgewähltes Originalmotiv als App-Symbol übernommen.
+- Icon-Datei auf 256 × 256 skaliert und als JPEG optimiert.
+- Manifest, HTML-Icon-Verweise und Service-Worker-Cache aktualisiert.
 
 ### 0.1.1 — Neues +WLB+-Branding
 - App-Name vereinheitlicht.
