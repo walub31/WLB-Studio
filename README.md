@@ -22,7 +22,7 @@ Die App ist als PWA vorbereitet und kann auf einem iPhone über Safari → Teile
 
 Repository: https://github.com/walub31/WLB-Studio
 
-Die Website-Dateien liegen direkt im Repository-Hauptverzeichnis. Der Actions-Workflow veröffentlicht Änderungen auf dem Branch `main`.
+Die Website-Dateien liegen direkt im Repository-Hauptverzeichnis. GitHub Pages veröffentlicht Änderungen am Branch `main` automatisch aus dem Repository-Root.
 
 App: https://walub31.github.io/WLB-Studio/
 
