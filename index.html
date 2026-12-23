@@ -214,7 +214,19 @@
       function loadData() {
         try {
           const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-          if (!saved || typeof saved !== "object") return emptyData();
+          if (!saved || typeof saved !== "object") {
+            const initial = emptyData();
+            const oldIdea = localStorage.getItem("wlb-studio-idea-v1");
+            if (oldIdea && oldIdea.trim()) {
+              initial.ideas.push({
+                id: "migrated-note-" + Date.now(),
+                text: oldIdea.trim(),
+                createdAt: new Date().toISOString()
+              });
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
+            }
+            return initial;
+          }
           return {
             projects: Array.isArray(saved.projects) ? saved.projects : [],
             ideas: Array.isArray(saved.ideas) ? saved.ideas : [],
