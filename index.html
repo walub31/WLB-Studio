@@ -16,8 +16,8 @@
   <style>
     :root{
       color-scheme:dark;
-      --bg:#101011;--surface:#19191c;--line:#ffffff16;
-      --text:#f4f1ef;--muted:#a8a3a1;--red:#cf4948;--red-soft:#351c1d;
+      --bg:#11161a;--surface:#1a2228;--line:#ffffff16;
+      --text:#eef3f4;--muted:#9ba9ad;--accent:#70b9ae;--accent-soft:#203a38;
       --green:#77c69b;--radius:18px;--max:920px;
       font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif
     }
@@ -29,19 +29,19 @@
     .app{max-width:var(--max);margin:0 auto;padding:0 20px 104px}
     .topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
     .brand{display:flex;align-items:center;gap:12px;min-width:0}
-    .brand img{width:44px;height:44px;border-radius:12px;object-fit:cover;border:1px solid #d34b4938}
-    .brand-name{font-size:20px;font-weight:900;letter-spacing:-1px;line-height:1.05}
-    .brand-sub{display:block;color:var(--muted);font-size:9px;letter-spacing:1.8px;font-weight:750;margin-top:5px}
+    .brand-mark{width:38px;height:38px;border:1px solid #70b9ae55;border-radius:12px;display:grid;place-items:center;color:var(--accent);font-size:17px;font-weight:800;background:#203a384d}
+    .brand-name{font-size:17px;font-weight:800;letter-spacing:-.45px;line-height:1.05}
+    .brand-sub{display:block;color:var(--muted);font-size:9px;letter-spacing:1.5px;font-weight:700;margin-top:5px}
     .local-state{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px;white-space:nowrap}
     .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px #77c69b70}
     .intro{padding:34px 0 22px}
-    .eyebrow{font-size:10px;letter-spacing:2px;color:#dc8980;font-weight:800}
+    .eyebrow{font-size:10px;letter-spacing:2px;color:var(--accent);font-weight:800}
     h1{font-size:clamp(30px,5vw,43px);line-height:1.05;letter-spacing:-1.9px;margin:9px 0 10px}
     .intro p{margin:0;color:var(--muted);font-size:14px}
     .tabs{display:flex;gap:7px;overflow-x:auto;padding:5px 0 18px;scrollbar-width:none}
     .tabs::-webkit-scrollbar{display:none}
     .tab{border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);padding:10px 15px;font-size:12px;font-weight:750;white-space:nowrap}
-    .tab[aria-selected="true"]{color:white;background:var(--red-soft);border-color:#b94a4b70}
+    .tab[aria-selected="true"]{color:white;background:var(--accent-soft);border-color:#70b9ae70}
     .panel[hidden]{display:none}
     .section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:10px 0 18px}
     .section-head h2{font-size:23px;letter-spacing:-.7px;margin:0}
@@ -52,8 +52,8 @@
     .stat-number{font-size:28px;font-weight:850;letter-spacing:-1px;margin-top:6px}
     .quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 25px}
     .quick{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:17px;text-align:left;color:var(--text);min-height:112px}
-    .quick:hover{border-color:#c94c4c80;background:#201c1e}
-    .quick-icon{width:34px;height:34px;border-radius:11px;background:var(--red-soft);display:grid;place-items:center;color:#f0a29b;font-size:17px;margin-bottom:12px}
+    .quick:hover{border-color:#70b9ae80;background:#202c2e}
+    .quick-icon{width:34px;height:34px;border-radius:11px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent);font-size:17px;margin-bottom:12px}
     .quick strong{display:block;font-size:13px}
     .quick small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
     .list{display:grid;gap:10px}
@@ -65,7 +65,7 @@
     .item-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}
     .status-select{background:#242428;color:#e8e4e2;border:1px solid var(--line);border-radius:9px;padding:6px 8px;font-size:10px;max-width:125px}
     .icon-button{width:32px;height:32px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--muted);font-size:16px;line-height:1}
-    .icon-button:hover{border-color:#c94c4c;color:#ffaaa3}
+    .icon-button:hover{border-color:var(--accent);color:var(--accent)}
     .empty{border:1px dashed #ffffff25;border-radius:15px;padding:28px 18px;text-align:center;color:var(--muted);font-size:12px}
     .empty-icon{font-size:23px;margin-bottom:7px;opacity:.8}
     .form-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:12px 0 20px}
@@ -75,10 +75,10 @@
     .field.full{grid-column:1/-1}
     label{font-size:11px;color:#d4cecb;font-weight:700}
     input,textarea,select{width:100%;border:1px solid #ffffff20;background:#111113;color:var(--text);border-radius:11px;padding:11px 12px;font-size:13px;outline:none}
-    input:focus,textarea:focus,select:focus{border-color:#d15b55;box-shadow:0 0 0 3px #d15b551a}
+    input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #70b9ae1a}
     textarea{min-height:88px;resize:vertical;line-height:1.5}
     input::placeholder,textarea::placeholder{color:#777273}
-    .primary{border:0;border-radius:11px;background:var(--red);color:white;padding:11px 16px;font-size:12px;font-weight:800}
+    .primary{border:0;border-radius:11px;background:var(--accent);color:#10201f;padding:11px 16px;font-size:12px;font-weight:800}
     .primary:hover{filter:brightness(1.12)}
     .form-footer{display:flex;justify-content:space-between;align-items:center;gap:12px}
     .hint{font-size:10px;color:var(--muted)}
@@ -86,7 +86,7 @@
     .online-title{font-size:10px;letter-spacing:1.7px;color:var(--muted);font-weight:800;margin-bottom:11px}
     .online-links{display:flex;flex-wrap:wrap;gap:8px}
     .online-links a{border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:11px;color:#ddd5d2}
-    .online-links a:hover{border-color:#c94c4c;color:white}
+    .online-links a:hover{border-color:var(--accent);color:white}
     .foot{font-size:10px;color:#777273;text-align:center;padding:22px 0 10px}
     .toast{position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#29292d;border:1px solid var(--line);border-radius:999px;padding:10px 16px;color:#fff;font-size:11px;box-shadow:0 10px 30px #0007;z-index:20;opacity:0;pointer-events:none;transition:opacity .18s}
     .toast.show{opacity:1}
@@ -110,16 +110,16 @@
   <div class="app">
     <header class="topbar">
       <div class="brand">
-        <img src="./icons/wlb-studio-192.jpg" alt="+WLB+ Symbol" width="44" height="44">
-        <div><div class="brand-name">+WLB+</div><span class="brand-sub">STUDIO ORGANIZER</span></div>
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <div><div class="brand-name">Studio Organizer</div><span class="brand-sub">MUSIKPROJEKTE & WORKFLOW</span></div>
       </div>
       <div class="local-state"><span class="dot"></span><span id="saveState">Lokal gespeichert</span></div>
     </header>
 
     <section class="intro">
-      <div class="eyebrow">PERSÖNLICHE STUDIO-ZENTRALE</div>
-      <h1>Alles an einem Ort.</h1>
-      <p>Songprojekte, Ideen und Equipment – einfach festhalten und wiederfinden.</p>
+      <div class="eyebrow">DEIN STUDIO WORKSPACE</div>
+      <h1>Studio im Überblick.</h1>
+      <p>Projekte planen, Ideen sammeln und dein Setup organisieren.</p>
     </section>
 
     <nav class="tabs" aria-label="Studio-Bereiche">
@@ -196,7 +196,7 @@
         <a href="https://www.youtube.com/channel/UCnJc6DHMcfnqxm564DxCCaQ/videos" target="_blank" rel="noopener">YouTube ↗</a>
       </div>
     </section>
-    <footer class="foot">+WLB+ Studio Organizer · Version 0.2.1 · Deine Einträge bleiben auf diesem Gerät.</footer>
+    <footer class="foot">+WLB+ Studio Organizer · Version 0.3.0 · Deine Einträge bleiben auf diesem Gerät.</footer>
   </div>
 
   <div class="bottom-note">Privat gespeichert · Keine Anmeldung · Keine Cloud</div>
