@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 — 23.12.2026
+- Eigenständige Organizer-Optik eingeführt: neutrales Graphit-/Petrol-Farbsystem statt Künstler-Website-Anmutung.
+- Website-Logo aus der App-Kopfzeile entfernt; neutrale App-Kennzeichnung und funktionale Studio-Navigation.
+- Übersicht, Songs, Ideen und Equipment bleiben die zentralen Arbeitsbereiche.
+- Versionsnummer und PWA-Cache auf 0.3.0 aktualisiert.
+
+
 ## 0.2.1 — 23.12.2026
 - Repository-Verzeichnis geprüft; keine ungenutzten Dateien gefunden, die gefahrlos entfernt werden können.
 - Versionsnummer in App und PWA-Manifest auf 0.2.1 erhöht.
