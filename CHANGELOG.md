@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1 — 23.12.2026
+- Repository-Verzeichnis geprüft; keine ungenutzten Dateien gefunden, die gefahrlos entfernt werden können.
+- Versionsnummer in App und PWA-Manifest auf 0.2.1 erhöht.
+- Service Worker lädt Seitenaufrufe online zuerst frisch und fällt offline auf den Cache zurück.
+- Cache-Bereinigung auf eigene Organizer-Caches begrenzt, damit fremde Caches nicht gelöscht werden.
+- Bestehende localStorage-Daten und Songnotiz-Migration unverändert gelassen.
+
 ## 0.2.0 — 23.12.2026
 - Künstler-Website-Darstellung vollständig aus der App entfernt.
 - Schlichte Organizer-App mit Übersicht, Songprojekten, Ideenbuch und Equipment-Liste erstellt.
