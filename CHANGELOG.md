@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 — 23.12.2026
+- WLB-Designsprache in Schwarz, Weiß und markantem Rot umgesetzt.
+- Originales WLB-App-Symbol wieder in die App-Kopfzeile integriert.
+- Dashboard-Karten, Navigation, Statusflächen und Aktionen optisch vereinheitlicht.
+- Organizer-Funktionen und bestehende lokale Speicherstruktur beibehalten.
+- Versionsnummer und PWA-Cache auf 0.4.0 aktualisiert.
+
+
 ## 0.3.0 — 23.12.2026
 - Eigenständige Organizer-Optik eingeführt: neutrales Graphit-/Petrol-Farbsystem statt Künstler-Website-Anmutung.
 - Website-Logo aus der App-Kopfzeile entfernt; neutrale App-Kennzeichnung und funktionale Studio-Navigation.
